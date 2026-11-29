@@ -164,7 +164,8 @@ main{max-width:1560px;margin:0 auto;padding:0 18px 40px}
 .report-title h1{
   font-size:clamp(19px,2.5vw,28px);font-weight:800;letter-spacing:.02em;color:var(--nav);
 }
-.report-title h1 span{color:var(--slate-300);font-weight:400;margin:0 .35em}
+.report-title h1 span.sep{color:var(--slate-300);font-weight:400;margin:0 .35em}
+.report-title h1 span.t-month{margin:0;color:inherit;font-weight:inherit}
 .report-title p{margin-top:5px;font-size:12.5px;color:var(--slate-500);letter-spacing:.01em}
 
 /* ---------- KPI ---------- */
@@ -214,7 +215,7 @@ main{max-width:1560px;margin:0 auto;padding:0 18px 40px}
   .kpi-sub{white-space:normal;line-height:1.3;font-size:10.5px}
   .kpi-label{font-size:11px}
   .report-title h1{font-size:17.5px;letter-spacing:0}
-  .report-title h1 span{margin:0 .2em}
+  .report-title h1 span.sep{margin:0 .2em}
 }
 
 /* ---------- report grid ---------- */
@@ -574,7 +575,7 @@ td.act{text-align:center;padding:2px}
     <div class="brand-mark">H2</div>
     <div class="brand-text">
       <strong>H2 LOCATION</strong>
-      <span>정산</span>
+      <span id="appbarSub">정산</span>
     </div>
   </div>
 
@@ -670,6 +671,10 @@ td.act{text-align:center;padding:2px}
   function monthLabel(key) {
     var p = String(key).split('-');
     return p[0] + '년 ' + Number(p[1]) + '월';
+  }
+  /* 화면 제목용 — 선택된 월의 숫자만: '2026-11' -> '11월 정산' */
+  function monthTitle(key) {
+    return Number(String(key).split('-')[1]) + '월 정산';
   }
   function monthShort(key) {
     var p = String(key).split('-');
@@ -926,6 +931,7 @@ td.act{text-align:center;padding:2px}
       kpiExpense: fmt(c.totalExpense), kpiExpenseSub: '운영비 ' + shortWon(c.expense) + ' · 인건비 ' + shortWon(c.gross),
       kpiProfit: fmt(c.profit), kpiProfitSub: '이익률 ' + (c.supply > 0 ? (c.profit / c.supply * 100).toFixed(1) : '0.0') + '%',
       monthLabel: monthLabel(state.activeMonth),
+      sheetTitle: monthTitle(state.activeMonth),
       share0: fmt(c.shares[0]) + '%', share1: fmt(c.shares[1]) + '%',
       shareRatio: fmt(c.shares[0]) + ' : ' + fmt(c.shares[1]),
       shareSub: '정산금 합계 ' + fmt(c.finals[0] + c.finals[1]) + '원',
@@ -1054,7 +1060,7 @@ td.act{text-align:center;padding:2px}
     return '' +
       '<div class="report-wrap">' +
         '<div class="report-title">' +
-          '<h1>H2 LOCATION <span>|</span> 정산</h1>' +
+          '<h1>H2 LOCATION <span class="sep">|</span> <span class="t-month" data-out="sheetTitle">' + monthTitle(state.activeMonth) + '</span></h1>' +
           '<p><b data-out="monthLabel"></b> | ' + esc(pn[0]) + ' · ' + esc(pn[1]) + ' 동업 정산</p>' +
         '</div>' +
 
@@ -1214,7 +1220,7 @@ td.act{text-align:center;padding:2px}
         '</div>' +
 
         '<div class="print-only print-foot">' +
-          '<span>출력일 ' + dateStamp() + '</span> · H2 LOCATION 정산 · 자동 계산 결과입니다.' +
+          '<span>출력일 ' + dateStamp() + '</span> · H2 LOCATION · ' + monthTitle(state.activeMonth) + ' · 자동 계산 결과입니다.' +
         '</div>' +
       '</div>';
   }
@@ -1426,6 +1432,8 @@ td.act{text-align:center;padding:2px}
     OUT.legend0 = state.donutMode === 'amount' ? fmt(c.finals[0]) + '원' : fmt(c.shares[0]) + '%';
     OUT.legend1 = state.donutMode === 'amount' ? fmt(c.finals[1]) + '원' : fmt(c.shares[1]) + '%';
     writeOuts();
+    var appbarSub = $('#appbarSub');
+    if (appbarSub) appbarSub.textContent = monthTitle(state.activeMonth);
     updateRowExtras();
     var donutBox = $('#donutBox');
     if (donutBox) donutBox.innerHTML = donutSVG(c);
