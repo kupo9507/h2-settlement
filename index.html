@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16243a">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="H2 LOCATION 월별 동업 정산 보고서 - 매출·지출·인건비·지분 정산 자동 계산">
-<title>H2 LOCATION 동업 정산 보고서</title>
+<meta name="description" content="H2 LOCATION 월별 정산 - 매출·지출·인건비·지분 정산 자동 계산">
+<title>H2 LOCATION 정산</title>
 <style>
-/* ===== H2 LOCATION 동업 정산 보고서 — styles ===== */
+/* ===== H2 LOCATION 정산 — styles ===== */
 :root{
   --nav:#16243a;
   --nav-2:#20334d;
@@ -574,7 +574,7 @@ td.act{text-align:center;padding:2px}
     <div class="brand-mark">H2</div>
     <div class="brand-text">
       <strong>H2 LOCATION</strong>
-      <span>동업 정산 보고서</span>
+      <span>정산</span>
     </div>
   </div>
 
@@ -623,7 +623,7 @@ td.act{text-align:center;padding:2px}
 
 <script>
 /* =========================================================================
-   H2 LOCATION · 동업 정산 보고서  —  single-file app
+   H2 LOCATION · 정산  —  single-file app
    ========================================================================= */
 (function () {
   'use strict';
@@ -1054,7 +1054,7 @@ td.act{text-align:center;padding:2px}
     return '' +
       '<div class="report-wrap">' +
         '<div class="report-title">' +
-          '<h1>H2 LOCATION <span>|</span> 동업 정산 보고서</h1>' +
+          '<h1>H2 LOCATION <span>|</span> 정산</h1>' +
           '<p><b data-out="monthLabel"></b> | ' + esc(pn[0]) + ' · ' + esc(pn[1]) + ' 동업 정산</p>' +
         '</div>' +
 
@@ -1214,7 +1214,7 @@ td.act{text-align:center;padding:2px}
         '</div>' +
 
         '<div class="print-only print-foot">' +
-          '<span>출력일 ' + dateStamp() + '</span> · H2 LOCATION 동업 정산 보고서 · 자동 계산 결과입니다.' +
+          '<span>출력일 ' + dateStamp() + '</span> · H2 LOCATION 정산 · 자동 계산 결과입니다.' +
         '</div>' +
       '</div>';
   }
@@ -1451,7 +1451,7 @@ td.act{text-align:center;padding:2px}
     if (state.view === 'trend') renderTrend();
     else { view.innerHTML = reportHTML(); }
     refresh();
-    document.title = monthLabel(state.activeMonth) + ' 동업 정산 · H2 LOCATION';
+    document.title = monthLabel(state.activeMonth) + ' 정산 · H2 LOCATION';
   }
 
   /* ----------------------------------------------------------- input utils */
