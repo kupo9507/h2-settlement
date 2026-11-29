@@ -32,7 +32,7 @@
   --bad:#ae4429;
   --radius:10px;
   --shadow:0 1px 2px rgba(18,32,52,.05),0 6px 18px -12px rgba(18,32,52,.35);
-  --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -46,7 +46,7 @@ body{
   line-height:1.45;
   -webkit-font-smoothing:antialiased;
 }
-button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button,input,select,textarea{font-family:var(--font);font-size:inherit;font-weight:inherit;color:inherit}
 button{cursor:pointer}
 h1,h2,h3,p{margin:0}
 .num,.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
@@ -307,9 +307,9 @@ td.act{text-align:center;padding:2px}
   outline:none;border-color:#8fbdd6;background:#fff;
   box-shadow:0 0 0 3px rgba(27,107,143,.13);
 }
-.cell-input.right{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cell-input.right{text-align:right;font-variant-numeric:tabular-nums}
 .cell-input.center{text-align:center}
-.cell-input::placeholder{color:#b3bcc8;font-weight:400}
+.cell-input::placeholder{color:#b3bcc8;font-weight:inherit}
 .cell-input.sm{padding:2px 4px}
 .is-manual{background:#fff8ec;border-color:#f0dcb8}
 .auto-chip{
@@ -483,7 +483,12 @@ td.act{text-align:center;padding:2px}
   .appbar-right .btn[data-act="add-month"] span.lbl{display:inline;font-size:11.5px}
   .appbar-right .btn[data-act="add-month"]{padding:0 10px}
   .save-status{order:3;margin-left:auto}
-  .cell-input{font-size:16px}
+  /* 16px keeps iOS from zooming in when a cell is tapped; scale(.78) draws the
+     digits at the same size as the 12.5px cell text around them. */
+  .cell-input{font-size:16px;transform:scale(.78);transform-origin:left center}
+  .cell-input.right{transform-origin:right center}
+  .cell-input.center{transform-origin:center center}
+  .cell-input.share-input{transform-origin:right center}
   th,td{padding:5px 5px}
   thead th{font-size:10.5px}
   tbody td{font-size:12px}
