@@ -642,12 +642,15 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
   .donut{width:46pt}
   .donut-legend{font-size:7pt;gap:7pt}
   .note-panel{break-inside:avoid;margin-top:0}
-  .note-list{font-size:6.6pt;line-height:1.45;padding:4pt 7pt 4pt 13pt}
+  .note-list{font-size:6.6pt;line-height:1.35;padding:4pt 7pt 4pt 13pt}
   .note-panel .memo-box{padding:4pt 7pt 6pt}
   .note-panel .memo-box>label{font-size:6.4pt;margin-bottom:2pt}
   .note-panel textarea{min-height:0;height:auto;font-size:6.8pt;border:0;padding:0;resize:none;background:none;line-height:1.4}
   /* 중도 입사자 칩 — 인쇄에서는 장식 없이 글자만, 성함과 같은 줄에 */
-  .t-pay td.pay-cell{white-space:nowrap;padding-top:2.2pt!important;padding-bottom:2.2pt!important}
+  .t-pay td,.t-pay th{padding-top:1.2pt!important;padding-bottom:1.2pt!important}
+  .t-pay tfoot td{font-size:7.6pt!important;white-space:nowrap;padding-left:3pt!important;padding-right:3pt!important}
+  .t-pay tfoot td:first-child{padding-left:5pt!important}
+  .t-pay td.pay-cell{white-space:nowrap;padding-top:1.2pt!important;padding-bottom:1.2pt!important}
   .t-pay td.pay-cell input.cell-input{width:calc(100% - 40pt)}
   .prorate-chip{
     display:inline-block!important;vertical-align:baseline;
@@ -859,16 +862,18 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
       memo: ''
     };
   }
-  /* 2026년 11월 인건비 9명 — 정은 님이 정해 준 순서 그대로, 중도 입사자 4명은 일할 계산
-     세전 합계 20,966,666원 / 원천세 691,840원 / 실지급 20,274,826원
+  /* 2026년 11월 인건비 11명 — 정은 님이 정해 준 순서(만근 7명 · 중도 4명)
+     세전 합계 27,766,666원 / 원천세 916,240원 / 실지급 26,850,426원
      (원천세 = 소득세 3% + 지방소득세 10%, 각각 10원 미만 절사) */
-  function novPayroll9() {
+  function novPayroll11() {
     return [
       makePay('이동균', 5000000, 5000000, null),
       makePay('이상민', 2800000, 2800000, null),
       makePay('이규현', 1000000, 1000000, null),
       makePay('박하현', 3800000, 3800000, null),
       makePay('남동현', 3000000, 3000000, null),
+      makePay('박봉균', 3000000, 3000000, null),
+      makePay('임준호', 3800000, 3800000, null),
       makePayPart('서정수', 3500000, 14),
       makePayPart('김승우', 3500000, 20),
       makePayPart('한수정', 3500000, 2),
@@ -891,7 +896,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
       makeRow('차량 리스비', 3044720, ''),
       makeRow('기타 정산', 1543256, '')
     ];
-    nov.payroll = novPayroll9();
+    nov.payroll = novPayroll11();
     nov.originalProfit = 10476552;
     nov.carLease = [1963680, 1081040];
     nov.personal = [0, 205246];
@@ -974,8 +979,9 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
     }
   }
 
-  /* 브라우저에 예전 8명 예시 명단 그대로 2026-11이 저장돼 있으면(사용자가 손대지 않은 경우만)
-     9명 명단으로 한 번 갱신한다. 금액·기준 월급·근무일수가 모두 같을 때만 바꿔, 직접 고친 값은 건드리지 않는다. */
+  /* 브라우저에 예전 8명·9명 예시 명단 그대로 2026-11이 저장돼 있으면(사용자가 손대지 않은 경우만)
+     11명 명단으로 한 번 갱신한다. 이름·세전·기준 월급·근무일수가 모두 같고 원천세를 직접 고친 행이 없을 때만
+     바꿔, 직접 고친 값은 건드리지 않는다. */
   var LEGACY_PAY_SIG = '박봉균|3000000|3000000|,임준호|3800000|3800000|,남동현|3000000|3000000|,' +
     '서정수|1633333|3500000|14,김승우|2333333|3500000|20,김주영|1166667|5000000|7,' +
     '양재준|253333|3800000|2,한수정|233333|3500000|2';
@@ -983,6 +989,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
   var LEGACY_PAY_SIG9 = '이동균|5000000|5000000|,이상민|2800000|2800000|,이규현|1000000|1000000|,' +
     '박하현|3800000|3800000|,남동현|3000000|3000000|,서정수|1633333|3500000|14,' +
     '김승우|2333333|3500000|20,한수정|233333|3500000|2,김주영|1166667|5000000|7';
+
   function payrollSig(rows) {
     /* 성함이 비어 있고 세전이 0인 행(‘+ 인건비 행 추가’만 눌러 생긴 빈 행)은 비교에서 뺀다 */
     return (rows || []).filter(function (r) {
@@ -993,25 +1000,18 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
         r.days === null || r.days === undefined ? '' : nz(r.days)].join('|');
     }).join(',');
   }
-  /* 직전 배포본의 원천세는 세전 × 3.3% 원 단위 반올림 값이었다.
-     9명 모두 자동 계산(taxManual 없음)인데 원천세가 그 옛 반올림 값이면 10원 미만 절사 값으로 바꾼다. */
-  function legacyTaxRows(rows) {
-    var changed = 0, bad = false;
-    (rows || []).forEach(function (r) {
-      if (r.taxManual) { bad = true; return; }
-      if (nz(r.tax) === calcTax33(r.gross)) return;
-      if (nz(r.tax) === Math.round(nz(r.gross) * 0.033)) changed++;
-      else bad = true;
-    });
-    return !bad && changed > 0;
-  }
+  /* 직전 9명 명단은 원천세가 옛 반올림 값인 저장본과 절사 값인 저장본 두 가지가 있다.
+     시그니처에는 원천세가 들어가지 않으므로 두 버전 모두 같은 서명으로 잡히고,
+     원천세를 직접 고친 행(taxManual)이 하나라도 있으면 건드리지 않는다. */
   function migrateLegacyPayroll(st) {
     var m = st && st.months ? st.months['2026-11'] : null;
     if (!m) return false;
-    var sig = payrollSig(m.payroll);
-    if (sig === LEGACY_PAY_SIG) { m.payroll = novPayroll9(); return true; }
-    /* 직전 9명 명단이 그대로 저장돼 있으면(직접 수정한 행이 없고 원천세가 옛 반올림 값일 때만) 새 절사 값으로 갱신 */
-    if (sig === LEGACY_PAY_SIG9 && legacyTaxRows(m.payroll)) { m.payroll = novPayroll9(); return true; }
+    var rows = m.payroll || [];
+    var hasManual = rows.some(function (r) { return !!(r && r.taxManual); });
+    if (hasManual) return false;
+    var sig = payrollSig(rows);
+    /* 예전 8명 예시 명단, 직전 9명 명단(반올림·절사 두 버전, 뒤에 붙은 빈 행 포함) → 11명 명단 */
+    if (sig === LEGACY_PAY_SIG || sig === LEGACY_PAY_SIG9) { m.payroll = novPayroll11(); return true; }
     return false;
   }
 
