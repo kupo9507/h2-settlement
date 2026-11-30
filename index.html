@@ -290,11 +290,11 @@ td.act{text-align:center;padding:2px}
 .t-sales th:nth-child(2),.t-exp th:nth-child(2){width:28%}
 .t-sales th:nth-child(3),.t-exp th:nth-child(3){width:22%}
 .t-sales th:nth-child(4),.t-exp th:nth-child(4){width:8%}
-.t-pay th:nth-child(1){width:25%}
-.t-pay th:nth-child(2){width:24%}
-.t-pay th:nth-child(3){width:22%}
-.t-pay th:nth-child(4){width:22%}
-.t-pay th:nth-child(5){width:7%}
+.t-pay th:nth-child(1){width:32%}
+.t-pay th:nth-child(2){width:22%}
+.t-pay th:nth-child(3){width:20%}
+.t-pay th:nth-child(4){width:20%}
+.t-pay th:nth-child(5){width:6%}
 .t-settle th:nth-child(1),.settle-table th:nth-child(1){width:36%}
 .t-settle th:nth-child(2),.settle-table th:nth-child(2){width:32%}
 .t-settle th:nth-child(3),.settle-table th:nth-child(3){width:32%}
@@ -385,6 +385,76 @@ td.act{text-align:center;padding:2px}
 }
 .note-panel .memo-box{padding:10px 14px 14px}
 .note-panel .memo-box label{display:block;font-size:11px;font-weight:700;color:var(--slate-500);margin-bottom:5px}
+
+/* ---------- payroll prorate (중도 입사자) ---------- */
+/* 성함 칸을 넓혀 칩이 칸 안에 들어오게 하고, 금액 칸은 숫자가 잘리지 않는 선에서 나눔 */
+.t-pay td.pay-cell{padding-top:5px;padding-bottom:5px;line-height:1.3}
+.prorate-chip{
+  display:inline-block;margin:1px 0 1px 4px;
+  font-family:var(--font);font-size:10px;font-weight:700;line-height:1.5;letter-spacing:-.02em;white-space:nowrap;
+  color:#a05a20;background:#fdf1e6;border:1px solid #f0dcc6;border-radius:4px;padding:0 4px;
+  text-align:left;
+}
+.prorate-chip:hover{background:#fbe6d5;border-color:#e6c9ab}
+.prorate-chip:focus-visible{outline:2px solid #8fbdd6;outline-offset:1px}
+.prorate-chip .pc-base{font-weight:600;color:#b57e51;letter-spacing:0;font-size:.93em}
+.prorate-chip .pc-pen{font-size:.8em;margin-left:2px;opacity:.5;font-weight:400}
+.prorate-chip.is-full{
+  color:#9fabb9;background:none;border-color:transparent;padding:0;margin-left:5px;
+  font-size:10px;font-weight:600;letter-spacing:0;
+}
+.prorate-chip.is-full:hover{color:#6c7d8f;background:#f2f5f9;border-color:#e4eaf1;padding:0 4px}
+.prorate-chip.is-full .pc-pen{opacity:.35}
+@media (max-width:1399px){
+  /* 가운데 열이 좁아지는 구간에서는 기준 월급을 접어 칩이 칸을 넘지 않게 */
+  .prorate-chip .pc-base{display:none}
+}
+tr.is-part td{background:#fffdfa}
+tr.is-part td:first-child{box-shadow:inset 2px 0 0 #dd7f3c}
+tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
+.pay-rule{
+  padding:6px 10px 7px;border-top:1px dashed var(--slate-200);background:#fcfdfe;
+  font-size:10.5px;color:var(--slate-500);text-align:right;letter-spacing:-.01em;line-height:1.5;
+}
+.pay-rule b{font-weight:700;color:#b0672c}
+
+/* 인라인 편집 행 */
+.pay-edit-row td{padding:0!important;background:#f7f9fc;border-bottom:1px solid var(--line)}
+.pay-edit{padding:10px 12px 11px;border-left:3px solid #dd7f3c;background:#fdf9f4}
+.pay-edit .pe-head{font-size:11.5px;color:var(--slate-500);font-weight:600;margin-bottom:7px}
+.pay-edit .pe-head b{color:var(--nav);font-weight:800;font-size:12.5px}
+.pay-edit .pe-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay-edit .pe-f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pay-edit .pe-f>span{font-size:10.5px;font-weight:700;color:var(--slate-500)}
+.pe-input{
+  width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;
+  padding:5px 7px;font-size:12.5px;line-height:1.4;font-variant-numeric:tabular-nums;
+}
+.pe-input.right{text-align:right}
+.pe-input:focus{outline:none;border-color:#8fbdd6;box-shadow:0 0 0 3px rgba(27,107,143,.13)}
+.pe-calc{margin-top:7px;font-size:11.5px;font-weight:700;color:#8a5a2b;font-variant-numeric:tabular-nums}
+.pay-edit .pe-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.pe-btn{
+  height:27px;padding:0 10px;border-radius:6px;border:1px solid var(--line);
+  background:#fff;color:var(--slate-700);font-size:11.5px;font-weight:700;
+}
+.pe-btn:hover{background:var(--slate-100)}
+.pe-btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.pe-btn.primary:hover{background:#c9712f}
+
+/* ---------- 공유 메모 ---------- */
+.memo-card{margin-top:14px}
+.memo-card .memo-body{padding:10px 12px 11px}
+.memo-card textarea{
+  width:100%;min-height:88px;resize:vertical;
+  border:1px solid var(--line);border-radius:8px;background:#fff;
+  padding:9px 11px;font-size:13px;line-height:1.6;color:var(--ink);
+}
+.memo-card textarea:focus{outline:none;border-color:#8fbdd6;box-shadow:0 0 0 3px rgba(27,107,143,.13)}
+.memo-card textarea::placeholder{color:#a9b4c1}
+.memo-card .memo-hint{margin-top:6px;font-size:11px;color:var(--slate-500)}
+.memo-card .memo-print{display:none;white-space:pre-wrap;word-break:break-word}
+.memo-card .memo-label{display:none}
 
 /* ---------- trend view ---------- */
 .trend-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -496,15 +566,30 @@ td.act{text-align:center;padding:2px}
   th,td{padding:5px 5px}
   thead th{font-size:10.5px}
   tbody td{font-size:12px}
-  .t-pay th:nth-child(1){width:20%}
+  .t-pay th:nth-child(1){width:24%}
   .t-pay th:nth-child(2){width:26%}
-  .t-pay th:nth-child(3){width:22%}
-  .t-pay th:nth-child(4){width:26%}
+  .t-pay th:nth-child(3){width:21%}
+  .t-pay th:nth-child(4){width:23%}
   .t-pay th:nth-child(5){width:6%}
+  .t-pay td{padding:5px 3px}
+  .t-pay td.act{padding:0}
+  .t-pay .row-del{width:19px}
+  .t-pay tfoot td{font-size:11.5px;white-space:nowrap}
+  .t-pay tfoot .unit{font-size:10px}
+  .prorate-chip{font-size:9.5px;padding:0 3px;margin-left:2px;letter-spacing:-.04em}
+  .prorate-chip .pc-base{display:none}
+  .prorate-chip.is-full{font-size:9.5px;margin-left:2px}
+  .pay-rule{text-align:left;font-size:10px;padding:6px 8px}
+  .pay-edit .pe-grid{grid-template-columns:1fr;gap:6px}
+  /* 16px avoids iOS zoom on the prorate inputs and memo textarea */
+  .pe-input{font-size:16px;padding:6px 8px}
+  .pay-edit{padding:9px 10px 10px}
+  .memo-card textarea{font-size:16px;line-height:1.5}
+  .memo-card{margin-top:10px}
+  .cell-input{padding-left:2px;padding-right:2px}
   .t-sales th:nth-child(1),.t-exp th:nth-child(1){width:33%}
   .t-sales th:nth-child(2),.t-exp th:nth-child(2){width:31%}
   .t-sales th:nth-child(3),.t-exp th:nth-child(3){width:29%}
-  .cell-input{padding-left:2px;padding-right:2px}
   .report-title{padding:2px 0 10px}
 }
 
@@ -553,16 +638,49 @@ td.act{text-align:center;padding:2px}
   .cell-input.right{font-weight:600}
   .auto-chip,.is-manual{background:none!important;border:0!important;color:inherit!important;padding:0!important}
   .pct{font-size:7pt}
-  .donut-wrap{padding:5pt 4pt;break-inside:avoid}
-  .donut{width:82pt}
-  .donut-legend{font-size:7.2pt;gap:8pt}
+  .donut-wrap{padding:2pt 3pt;break-inside:avoid}
+  .donut{width:46pt}
+  .donut-legend{font-size:7pt;gap:7pt}
   .note-panel{break-inside:avoid;margin-top:0}
   .note-list{font-size:6.6pt;line-height:1.45;padding:4pt 7pt 4pt 13pt}
   .note-panel .memo-box{padding:4pt 7pt 6pt}
   .note-panel .memo-box>label{font-size:6.4pt;margin-bottom:2pt}
   .note-panel textarea{min-height:0;height:auto;font-size:6.8pt;border:0;padding:0;resize:none;background:none;line-height:1.4}
+  /* 중도 입사자 칩 — 인쇄에서는 장식 없이 글자만, 성함과 같은 줄에 */
+  .t-pay td.pay-cell{white-space:nowrap;padding-top:2.2pt!important;padding-bottom:2.2pt!important}
+  .t-pay td.pay-cell input.cell-input{width:calc(100% - 40pt)}
+  .prorate-chip{
+    display:inline-block!important;vertical-align:baseline;
+    background:none!important;border:0!important;padding:0!important;margin:0 0 0 3pt!important;
+    font-size:6.4pt!important;color:#8a5a2b!important;letter-spacing:0!important;
+  }
+  .prorate-chip.is-full{color:#7e8b9b!important}
+  .prorate-chip .pc-base{display:none!important}
+  .prorate-chip .pc-pen{display:none!important}
+  tr.is-part td{background:none!important}
+  tr.is-part td:first-child,tr.is-part td.pay-cell{box-shadow:inset 1.6pt 0 0 #dd7f3c!important}
+  .pay-rule{padding:2.6pt 5pt;font-size:6.4pt;text-align:right;background:#fcfdfe}
+  .pay-edit-row{display:none!important}
+  /* 공유 메모 — 입력값을 텍스트 블록으로 (인쇄에서는 카드 장식 없이) */
+  .memo-card{
+    margin-top:3pt;break-inside:avoid;
+    border:2pt;border-top:0.8pt solid var(--nav);border-style:solid none none;
+    border-radius:0;
+  }
+  .memo-card .card-head{display:none!important}
+  .memo-card .memo-body{padding:3pt 0 0;display:flex;align-items:flex-start;gap:6pt}
+  .memo-card .memo-label{
+    display:block;flex:0 0 auto;
+    font-size:7.2pt;font-weight:800;color:var(--nav);letter-spacing:.04em;
+    border-right:0.6pt solid #c3ccd8;padding:0 6pt 0 0;line-height:1.45;
+  }
+  .memo-card .memo-hint{display:none!important}
+  .memo-card textarea{display:none!important}
+  .memo-card .memo-print{display:block!important;flex:1 1 auto;font-size:7.6pt;line-height:1.45;color:#000;white-space:pre-wrap}
+  .memo-card .memo-label{white-space:nowrap}
+  .memo-card.is-empty{display:none!important}
   .loss-table td{padding:2.6pt 6pt;font-size:8pt}
-  .settle-table td,.settle-table th{padding:2.6pt 5pt}
+  .settle-table td,.settle-table th{padding:2.2pt 5pt}
   .settle-table tr.ref td{font-size:7.4pt}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   .trend-table table{min-width:0}
@@ -633,7 +751,7 @@ td.act{text-align:center;padding:2px}
   'use strict';
 
   var STORAGE_KEY = 'h2-settlement:v1';
-  var APP_VERSION = 1;
+  var APP_VERSION = 2;
   var view = document.getElementById('view');
   var monthSelect = document.getElementById('monthSelect');
   var saveStatusEl = document.getElementById('saveStatus');
@@ -700,8 +818,19 @@ td.act{text-align:center;padding:2px}
   function makeRow(name, amount, memo) {
     return { id: uid(), name: name || '', amount: amount === undefined ? null : amount, memo: memo || '' };
   }
-  function makePay(name, gross) {
-    return { id: uid(), name: name || '', gross: gross === undefined ? null : gross, tax: Math.round(nz(gross) * 0.033), taxManual: false };
+  function makePay(name, gross, base, days) {
+    return {
+      id: uid(), name: name || '',
+      gross: gross === undefined ? null : gross,
+      tax: Math.round(nz(gross) * 0.033), taxManual: false,
+      base: base === undefined || base === null ? null : nz(base),
+      days: days === undefined || days === null ? null : nz(days)
+    };
+  }
+  /* 중도 입사자 — 기준 월급과 근무일수로 세전 급여를 일할 계산 */
+  function makePayPart(name, base, days) {
+    var gross = Math.round(nz(base) * nz(days) / 30);
+    return makePay(name, gross, base, days);
   }
   function emptyMonth(key) {
     return {
@@ -737,15 +866,16 @@ td.act{text-align:center;padding:2px}
       makeRow('차량 리스비', 3044720, ''),
       makeRow('기타 정산', 1543256, '')
     ];
+    /* 2026년 11월 급여 메모(IMG_1049 · IMG_1050) 기준 8명 — 중도 입사자 5명은 일할 계산 */
     nov.payroll = [
-      makePay('이동균', 5000000),
-      makePay('임준호', 3800000),
-      makePay('김승우', 3500000),
-      makePay('서정수', 3500000),
-      makePay('박봉균', 3000000),
-      makePay('남동현', 3000000),
-      makePay('김주영', 5000000),
-      makePay('양재준', 3800000)
+      makePay('박봉균', 3000000, 3000000, null),
+      makePay('임준호', 3800000, 3800000, null),
+      makePay('남동현', 3000000, 3000000, null),
+      makePayPart('서정수', 3500000, 14),
+      makePayPart('김승우', 3500000, 20),
+      makePayPart('김주영', 5000000, 7),
+      makePayPart('양재준', 3800000, 2),
+      makePayPart('한수정', 3500000, 2)
     ];
     nov.originalProfit = 10476552;
     nov.carLease = [1963680, 1081040];
@@ -775,10 +905,15 @@ td.act{text-align:center;padding:2px}
     });
     out.payroll = (Array.isArray(m && m.payroll) ? m.payroll : []).map(function (r) {
       var gross = r.gross === undefined ? null : r.gross;
+      var base = r.base === undefined || r.base === null || r.base === '' ? null : nz(r.base);
+      var days = r.days === undefined || r.days === null || r.days === '' ? null : Math.round(nz(r.days));
+      if (days !== null && !(days > 0)) days = null;
+      if (days !== null) days = Math.min(30, days);
       return {
         id: r.id || uid(), name: r.name || '', gross: gross,
         tax: r.tax === undefined || r.tax === null ? Math.round(nz(gross) * 0.033) : nz(r.tax),
-        taxManual: !!r.taxManual
+        taxManual: !!r.taxManual,
+        base: base, days: days
       };
     });
     ['shares', 'carLease', 'personal', 'extra'].forEach(function (k) {
@@ -889,7 +1024,8 @@ td.act{text-align:center;padding:2px}
       leaseRow: leaseRow,
       originalProfit: originalProfit, originalAlloc: originalAlloc,
       originalGap: originalProfit - profit,
-      payRows: m.payroll.length, salesRows: m.sales.length, expRows: m.expenses.length
+      payRows: m.payroll.length, salesRows: m.sales.length, expRows: m.expenses.length,
+      partRows: m.payroll.filter(function (r) { return isPartTime(r); }).length
     };
   }
 
@@ -999,17 +1135,86 @@ td.act{text-align:center;padding:2px}
     }).join('');
   }
 
+  /* --------------------------------------------------- 중도 입사자 일할 */
+  var openPayEditor = null;   /* 기준 월급·근무일수를 수정 중인 급여 행 id */
+
+  function isPartTime(r) { return nz(r.days) > 0 && nz(r.days) < 30; }
+  function prorateGross(r) { return Math.round(nz(r.base) * nz(r.days) / 30); }
+  function baseManwon(base) { return shortWon(nz(base)).replace(/원$/, ''); }
+
+  function payChipHTML(r) {
+    /* 아직 아무것도 입력하지 않은 빈 행에는 칩을 달지 않는다 */
+    var empty = !String(r.name || '').trim()
+      && (r.gross === null || r.gross === undefined)
+      && (r.base === null || r.base === undefined)
+      && (r.days === null || r.days === undefined);
+    if (empty) return '';
+    var part = isPartTime(r);
+    var label = part ? '중도 · ' + nz(r.days) + '/30일' : '만근';
+    var baseSpan = part && nz(r.base) > 0
+      ? ' <span class="pc-base">(월 ' + esc(baseManwon(r.base)) + ')</span>'
+      : '';
+    var tip = part
+      ? '눌러서 기준 월급·근무일수 수정'
+      : '눌러서 기준 월급·근무일수 수정 (현재 만근)';
+    if (part && nz(r.base) > 0 && nz(r.gross) !== prorateGross(r)) {
+      tip = '세전 급여가 일할 계산값(' + fmt(prorateGross(r)) + '원)과 다릅니다 · 눌러서 수정';
+    }
+    return '<button type="button" class="prorate-chip' + (part ? '' : ' is-full') + '"' +
+      ' data-act="pay-edit" data-id="' + r.id + '" title="' + esc(tip) + '"' +
+      ' aria-label="' + esc(r.name || '급여') + ' ' + esc(label) + ' 급여 기준 수정">' +
+      esc(label) + baseSpan + '<span class="pc-pen" aria-hidden="true">✎</span></button>';
+  }
+
+  function payCalcText(r) {
+    var base = nz(r.base), days = nz(r.days);
+    if (base > 0 && days > 0 && days < 30) {
+      var g = prorateGross(r), t = Math.round(g * 0.033);
+      return '일할 적용 — 세전 ' + fmt(g) + '원 · 원천세 ' + fmt(t) + '원 · 실지급 ' + fmt(g - t) + '원';
+    }
+    if (base > 0 && days >= 30) return '만근 — 세전 ' + fmt(base) + '원 · 원천세 ' + fmt(Math.round(base * 0.033)) + '원';
+    if (base > 0) return '근무일수를 비우면 만근으로 계산합니다 (세전 ' + fmt(base) + '원)';
+    return '기준 월급을 입력하면 일할이 자동 계산됩니다.';
+  }
+
+  function payEditorHTML(r) {
+    var baseVal = r.base === null || r.base === undefined ? '' : fmt(r.base);
+    var daysVal = r.days === null || r.days === undefined ? '' : String(nz(r.days));
+    return '<tr class="pay-edit-row" data-editor-for="' + r.id + '"><td colspan="5">' +
+      '<div class="pay-edit">' +
+        '<div class="pe-head"><b>' + esc(r.name || '이름 없음') + '</b> 님 급여 기준</div>' +
+        '<div class="pe-grid">' +
+          '<label class="pe-f"><span>기준 월급 (원)</span>' +
+            '<input class="pe-input right" type="text" inputmode="numeric" data-scope="prorate" data-field="base" data-id="' + r.id + '"' +
+              ' value="' + baseVal + '" placeholder="예: 3,500,000" aria-label="기준 월급"></label>' +
+          '<label class="pe-f"><span>근무일수 (1~30일)</span>' +
+            '<input class="pe-input right" type="text" inputmode="numeric" data-scope="prorate" data-field="days" data-id="' + r.id + '"' +
+              ' value="' + daysVal + '" placeholder="만근" aria-label="근무일수"></label>' +
+        '</div>' +
+        '<div class="pe-calc" data-pe-calc="' + r.id + '">' + payCalcText(r) + '</div>' +
+        '<div class="pe-actions">' +
+          '<button type="button" class="pe-btn primary" data-act="prorate-full" data-id="' + r.id + '">만근으로 전환</button>' +
+          '<button type="button" class="pe-btn" data-act="prorate-close" data-id="' + r.id + '">닫기</button>' +
+        '</div>' +
+      '</div></td></tr>';
+  }
+
   function payrollRowsHTML(m) {
     return m.payroll.map(function (r) {
       var rateWarn = Math.abs(nz(r.tax) - Math.round(nz(r.gross) * 0.033)) > 1;
-      return '<tr data-row="payroll" data-id="' + r.id + '">' +
-        '<td><input class="cell-input" data-scope="row" data-tbl="payroll" data-field="name" data-id="' + r.id + '" value="' + esc(r.name) + '" placeholder="성함" aria-label="성함"></td>' +
+      var part = isPartTime(r);
+      return '<tr data-row="payroll" data-id="' + r.id + '"' + (part ? ' class="is-part"' : '') + '>' +
+        '<td class="pay-cell">' +
+          '<input class="cell-input" data-scope="row" data-tbl="payroll" data-field="name" data-id="' + r.id + '" value="' + esc(r.name) + '" placeholder="성함" aria-label="성함">' +
+          payChipHTML(r) +
+        '</td>' +
         '<td class="num"><input class="cell-input right" data-scope="row" data-tbl="payroll" data-field="gross" data-id="' + r.id + '" inputmode="numeric" value="' + (r.gross === null ? '' : fmt(r.gross)) + '" placeholder="0" aria-label="세전 급여"></td>' +
         '<td class="num"><input class="cell-input right' + (r.taxManual ? ' is-manual' : '') + '" data-scope="row" data-tbl="payroll" data-field="tax" data-id="' + r.id + '" inputmode="numeric" value="' + fmt(r.tax) + '" placeholder="0" aria-label="원천세 3.3%" title="' + (rateWarn ? '3.3% 자동값과 다릅니다' : '세전 급여 × 3.3%') + '">' +
         '</td>' +
         '<td class="num"><span data-out-net="' + r.id + '">' + fmt(nz(r.gross) - nz(r.tax)) + '</span></td>' +
         '<td class="act"><button class="row-del" data-act="del-row" data-tbl="payroll" data-id="' + r.id + '" title="이 행 삭제" aria-label="행 삭제">×</button></td>' +
-        '</tr>';
+        '</tr>' +
+        (openPayEditor === r.id ? payEditorHTML(r) : '');
     }).join('');
   }
 
@@ -1134,15 +1339,17 @@ td.act{text-align:center;padding:2px}
 
           '<div class="col colB">' +
             /* ③ 인건비 */
-            '<section class="card">' +
+            '<section class="card pay-card">' +
               '<div class="card-head"><span class="idx">3</span><h2>인건비 <span style="font-weight:400;font-size:11px;color:#b8c7d9">(세전 급여 기준)</span></h2>' +
-                '<span class="head-right">' + c.payRows + '명</span></div>' +
+                '<span class="head-right">' + c.payRows + '명' + (c.partRows ? ' · 중도 ' + c.partRows + '명' : '') + '</span></div>' +
               '<table class="t-pay">' +
                 '<thead><tr><th>성함</th><th class="num">세전 급여</th><th class="num">원천세 3.3%</th><th class="num">실지급액</th><th></th></tr></thead>' +
                 '<tbody>' + payrollRowsHTML(m) + '</tbody>' +
                 '<tfoot><tr class="total-strong"><td>인건비 합계</td><td class="num">' + moneyCell('payrollGross') + '</td><td class="num">' + moneyCell('payrollTax') + '</td><td class="num">' + moneyCell('payrollNet') + '</td><td></td></tr></tfoot>' +
               '</table>' +
               '<button class="add-row" data-act="add-row" data-tbl="payroll">＋ 인건비 행 추가</button>' +
+              '<div class="pay-rule">일할 = 월 급여 × 근무일수 ÷ 30 (원 단위 반올림)' +
+                '<span class="no-print"> · <b>만근 / 중도</b> 칩을 눌러 수정</span></div>' +
             '</section>' +
 
             /* ④ 손익 */
@@ -1212,19 +1419,30 @@ td.act{text-align:center;padding:2px}
                 '<li>원천세는 이미 기재액을 유지하고, 차량 리스비는 운영비에 포함되어 개인 정산에서 중복 차감하지 않습니다.</li>' +
                 '<li>개인 부담금은 차감, 기타 정산은 가산이며 실제 부담 주체 및 지급액 확인이 필요합니다.</li>' +
                 '<li>부가세율은 공급가 기준이며, 부가세는 원 단위 반올림으로 계산합니다.</li>' +
+                '<li>중도 입사자는 성함 아래 칩에서 기준 월급·근무일수를 고치면 세전 급여가 일할로 다시 계산됩니다.</li>' +
               '</ul>' +
-              '<div class="memo-box">' +
-                '<label for="memo">이번 달 메모</label>' +
-                '<textarea id="memo" data-scope="meta" data-field="memo" placeholder="정산 관련 특이사항을 적어두세요. (예: 12월 카드대금 이월분 포함)">' + esc(m.memo) + '</textarea>' +
-              '</div>' +
             '</div>' +
             '</div>' +
           '</div>' +
         '</div>' +
 
+        /* 인쇄용 머리말 — 메모보다 먼저 출력해 메모만 다음 장으로 넘어가도 고립되지 않게 */
         '<div class="print-only print-foot">' +
           '<span>출력일 ' + dateStamp() + '</span> · H2 LOCATION · ' + monthTitle(state.activeMonth) + ' · 자동 계산 결과입니다.' +
         '</div>' +
+
+        /* ⑦ 공유 메모 — 전체 폭 카드 */
+        '<section class="card memo-card' + (String(m.memo || '').trim() ? '' : ' is-empty') + '">' +
+          '<div class="card-head"><span class="idx">7</span><h2>공유 메모</h2>' +
+            '<span class="head-right">이번 달 · 자동 저장</span></div>' +
+          '<div class="memo-body">' +
+            '<textarea id="memo" data-scope="meta" data-field="memo" rows="4" aria-label="공유 메모"' +
+              ' placeholder="중도 입사자 정산 기준·전달 사항처럼 함께 봐야 할 내용을 적어 두세요. (예: 서정수 11/17 입사 — 14일분 일할 지급)">' + esc(m.memo) + '</textarea>' +
+            '<div class="memo-hint no-print">여기에 적은 내용은 이 정산월에 저장되고, 인쇄·PDF에도 텍스트로 함께 출력됩니다.</div>' +
+            '<span class="memo-label">공유 메모</span>' +
+            '<div class="memo-print"></div>' +
+          '</div>' +
+        '</section>' +
       '</div>';
   }
 
@@ -1429,6 +1647,16 @@ td.act{text-align:center;padding:2px}
     }
   }
 
+  function syncMemo() {
+    var m = state.months[state.activeMonth];
+    if (!m) return;
+    var text = String(m.memo || '');
+    var card = view.querySelector('.memo-card');
+    if (card) card.classList.toggle('is-empty', !text.trim());
+    var printer = view.querySelector('.memo-print');
+    if (printer) printer.textContent = text;   /* 인쇄·PDF용 텍스트 블록 */
+  }
+
   function refresh() {
     var c = calc();
     collectOuts(c);
@@ -1438,6 +1666,7 @@ td.act{text-align:center;padding:2px}
     var appbarSub = $('#appbarSub');
     if (appbarSub) appbarSub.textContent = monthTitle(state.activeMonth);
     updateRowExtras();
+    syncMemo();
     var donutBox = $('#donutBox');
     if (donutBox) donutBox.innerHTML = donutSVG(c);
   }
@@ -1513,6 +1742,7 @@ td.act{text-align:center;padding:2px}
     }
     invalidate();
     refresh();
+    if (tbl === 'payroll') syncPayRow(row);
     scheduleSave();
   }
 
@@ -1540,6 +1770,104 @@ td.act{text-align:center;padding:2px}
     scheduleSave();
   }
 
+  /* ------------------------------------------------ 중도 입사자 직접 수정 */
+  function syncPayRow(row) {
+    var tr = view.querySelector('tr[data-row="payroll"][data-id="' + row.id + '"]');
+    if (tr) {
+      var gi = tr.querySelector('input[data-field="gross"]');
+      var gv = row.gross === null || row.gross === undefined ? '' : fmt(row.gross);
+      if (gi && gi.value !== gv) gi.value = gv;
+      var ti = tr.querySelector('input[data-field="tax"]');
+      var tv = fmt(row.tax);
+      if (ti && ti.value !== tv) ti.value = tv;
+      if (ti) ti.classList.toggle('is-manual', !!row.taxManual);
+      var netEl = tr.querySelector('[data-out-net]');
+      if (netEl) netEl.textContent = fmt(nz(row.gross) - nz(row.tax));
+      var cell = tr.querySelector('td.pay-cell');
+      if (cell) {
+        var chip = cell.querySelector('.prorate-chip');
+        var chipHtml = payChipHTML(row);
+        if (chip) chip.outerHTML = chipHtml;
+        else if (chipHtml) cell.insertAdjacentHTML('beforeend', chipHtml);
+      }
+      tr.classList.toggle('is-part', isPartTime(row));
+    }
+    var calcEl = view.querySelector('[data-pe-calc="' + row.id + '"]');
+    if (calcEl) calcEl.textContent = payCalcText(row);
+  }
+
+  /* 기준 월급·근무일수로 세전 급여를 다시 계산 (근무일수가 비면 만근 = 기준 월급) */
+  function applyProrate(row) {
+    if (nz(row.base) > 0) {
+      row.gross = nz(row.days) > 0 ? prorateGross(row) : nz(row.base);
+      row.tax = Math.round(nz(row.gross) * 0.033);
+      row.taxManual = false;
+    }
+    invalidate();
+    refresh();
+    syncPayRow(row);
+    scheduleSave();
+  }
+
+  function onProrateInput(el) {
+    var hit = findRow('payroll', el.dataset.id);
+    if (!hit) return;
+    var row = hit.row;
+    if (el.dataset.field === 'base') {
+      row.base = el.value.trim() === '' ? null : nz(el.value);
+      formatAmountInput(el);
+    } else {
+      var digits = el.value.replace(/[^\d]/g, '');
+      var n = digits === '' ? 0 : parseInt(digits, 10);
+      if (!(n > 0)) row.days = null;
+      else {
+        row.days = Math.min(30, n);
+        if (n > 30) el.value = '30';
+      }
+    }
+    applyProrate(row);
+  }
+
+  function renderPayrollBody() {
+    var m = state.months[state.activeMonth];
+    var tb = view.querySelector('table.t-pay tbody');
+    if (!tb) { renderAll(); return; }
+    tb.innerHTML = payrollRowsHTML(m);
+    invalidate();
+    refresh();
+  }
+
+  function togglePayEditor(id) {
+    openPayEditor = openPayEditor === id ? null : id;
+    renderPayrollBody();
+    if (openPayEditor) {
+      var ed = view.querySelector('tr.pay-edit-row[data-editor-for="' + openPayEditor + '"]');
+      if (ed && ed.scrollIntoView) ed.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function closePayEditor() {
+    openPayEditor = null;
+    renderPayrollBody();
+  }
+
+  function setPayFullTime(id) {
+    var hit = findRow('payroll', id);
+    if (!hit) return;
+    var row = hit.row;
+    row.days = null;
+    if (nz(row.base) > 0) row.gross = nz(row.base);
+    row.tax = Math.round(nz(row.gross) * 0.033);
+    row.taxManual = false;
+    var daysEl = view.querySelector('input[data-scope="prorate"][data-field="days"][data-id="' + id + '"]');
+    if (daysEl) daysEl.value = '';
+    invalidate();
+    refresh();
+    syncPayRow(row);
+    scheduleSave();
+    showToast('만근으로 전환했습니다 · 세전 급여 ' + fmt(nz(row.gross)) + '원');
+  }
+
   /* --------------------------------------------------------------- actions */
   function addRow(tbl) {
     var m = state.months[state.activeMonth];
@@ -1557,6 +1885,7 @@ td.act{text-align:center;padding:2px}
   function deleteRow(tbl, id) {
     var hit = findRow(tbl, id);
     if (!hit) return;
+    if (tbl === 'payroll' && openPayEditor === id) openPayEditor = null;
     var removed = hit.arr.splice(hit.index, 1)[0];
     pendingUndo = { tbl: tbl, index: hit.index, row: removed };
     invalidate();
@@ -1706,7 +2035,11 @@ td.act{text-align:center;padding:2px}
     if (copyFrom && state.months[copyFrom]) {
       var src = state.months[copyFrom];
       nm.expenses = src.expenses.map(function (r) { return { id: uid(), name: r.name, amount: r.amount, memo: r.memo }; });
-      nm.payroll = src.payroll.map(function (r) { return { id: uid(), name: r.name, gross: r.gross, tax: Math.round(nz(r.gross) * 0.033), taxManual: false }; });
+      nm.payroll = src.payroll.map(function (r) {
+        /* 명단과 기준 월급은 이어받되, 새 달은 만근에서 시작한다 */
+        var base = r.base === undefined || r.base === null ? (r.gross === undefined ? null : r.gross) : r.base;
+        return { id: uid(), name: r.name, gross: base, tax: Math.round(nz(base) * 0.033), taxManual: false, base: base, days: null };
+      });
       nm.shares = [src.shares[0], src.shares[1]];
       nm.rounding = src.rounding;
       nm.carLease = [src.carLease[0], src.carLease[1]];
@@ -1824,6 +2157,7 @@ td.act{text-align:center;padding:2px}
     if (!el.dataset || !el.dataset.scope) return;
     if (el.dataset.scope === 'row') onRowInput(el);
     else if (el.dataset.scope === 'meta') onMetaInput(el);
+    else if (el.dataset.scope === 'prorate') onProrateInput(el);
   });
 
   view.addEventListener('change', function (e) {
@@ -1840,6 +2174,9 @@ td.act{text-align:center;padding:2px}
     var act = btn.dataset.act;
     if (act === 'add-row') addRow(btn.dataset.tbl);
     else if (act === 'del-row') deleteRow(btn.dataset.tbl, btn.dataset.id);
+    else if (act === 'pay-edit') togglePayEditor(btn.dataset.id);
+    else if (act === 'prorate-full') setPayFullTime(btn.dataset.id);
+    else if (act === 'prorate-close') closePayEditor();
     else if (act === 'donut-mode') {
       state.donutMode = btn.dataset.mode;
       $$('[data-act="donut-mode"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === state.donutMode)); });
@@ -1919,6 +2256,7 @@ td.act{text-align:center;padding:2px}
   window.H2 = {
     version: APP_VERSION,
     getState: function () { return JSON.parse(JSON.stringify(state)); },
+    payroll: function () { return JSON.parse(JSON.stringify(state.months[state.activeMonth].payroll)); },
     calc: function (k) { invalidate(); var c = calc(k); return c ? JSON.parse(JSON.stringify(c)) : null; },
     all: function () { invalidate(); return JSON.parse(JSON.stringify(allCalcs())); },
     createMonth: createMonth,
