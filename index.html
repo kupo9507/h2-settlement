@@ -970,7 +970,10 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
     '서정수|1633333|3500000|14,김승우|2333333|3500000|20,김주영|1166667|5000000|7,' +
     '양재준|253333|3800000|2,한수정|233333|3500000|2';
   function payrollSig(rows) {
-    return (rows || []).map(function (r) {
+    /* 성함이 비어 있고 세전이 0인 행(‘+ 인건비 행 추가’만 눌러 생긴 빈 행)은 비교에서 뺀다 */
+    return (rows || []).filter(function (r) {
+      return String(r && r.name || '').trim() !== '' || nz(r && r.gross) !== 0;
+    }).map(function (r) {
       return [r.name, nz(r.gross),
         r.base === null || r.base === undefined ? '' : nz(r.base),
         r.days === null || r.days === undefined ? '' : nz(r.days)].join('|');
