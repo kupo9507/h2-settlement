@@ -866,16 +866,18 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
       makeRow('차량 리스비', 3044720, ''),
       makeRow('기타 정산', 1543256, '')
     ];
-    /* 2026년 11월 급여 메모(IMG_1049 · IMG_1050) 기준 8명 — 중도 입사자 5명은 일할 계산 */
+    /* 2026년 11월 인건비 9명 — 정은 님이 정해 준 순서 그대로, 중도 입사자 4명은 일할 계산
+       세전 합계 20,966,666원 / 원천세 691,900원 / 실지급 20,274,766원 */
     nov.payroll = [
-      makePay('박봉균', 3000000, 3000000, null),
-      makePay('임준호', 3800000, 3800000, null),
+      makePay('이동균', 5000000, 5000000, null),
+      makePay('이상민', 2800000, 2800000, null),
+      makePay('이규현', 1000000, 1000000, null),
+      makePay('박하현', 3800000, 3800000, null),
       makePay('남동현', 3000000, 3000000, null),
       makePayPart('서정수', 3500000, 14),
       makePayPart('김승우', 3500000, 20),
-      makePayPart('김주영', 5000000, 7),
-      makePayPart('양재준', 3800000, 2),
-      makePayPart('한수정', 3500000, 2)
+      makePayPart('한수정', 3500000, 2),
+      makePayPart('김주영', 5000000, 7)
     ];
     nov.originalProfit = 10476552;
     nov.carLease = [1963680, 1081040];
