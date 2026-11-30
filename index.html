@@ -789,6 +789,15 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
     return sign + a.toLocaleString('ko-KR') + '원';
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  /* 원천세 3.3% — 한국 세무 실무대로 소득세 3%와 지방소득세(소득세의 10%)를
+     각각 10원 미만 절사한 뒤 더한다. (예: 5,000,000 -> 150,000 + 15,000 = 165,000) */
+  function calcTax33(gross) {
+    var g = nz(gross);
+    if (g <= 0) return 0;
+    var incomeTax = Math.floor(g * 0.03 / 10) * 10;
+    var localTax = Math.floor(incomeTax * 0.1 / 10) * 10;
+    return incomeTax + localTax;
+  }
   function monthLabel(key) {
     var p = String(key).split('-');
     return p[0] + '년 ' + Number(p[1]) + '월';
@@ -822,7 +831,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
     return {
       id: uid(), name: name || '',
       gross: gross === undefined ? null : gross,
-      tax: Math.round(nz(gross) * 0.033), taxManual: false,
+      tax: calcTax33(gross), taxManual: false,
       base: base === undefined || base === null ? null : nz(base),
       days: days === undefined || days === null ? null : nz(days)
     };
@@ -851,7 +860,8 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
     };
   }
   /* 2026년 11월 인건비 9명 — 정은 님이 정해 준 순서 그대로, 중도 입사자 4명은 일할 계산
-     세전 합계 20,966,666원 / 원천세 691,900원 / 실지급 20,274,766원 */
+     세전 합계 20,966,666원 / 원천세 691,840원 / 실지급 20,274,826원
+     (원천세 = 소득세 3% + 지방소득세 10%, 각각 10원 미만 절사) */
   function novPayroll9() {
     return [
       makePay('이동균', 5000000, 5000000, null),
@@ -916,7 +926,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
       if (days !== null) days = Math.min(30, days);
       return {
         id: r.id || uid(), name: r.name || '', gross: gross,
-        tax: r.tax === undefined || r.tax === null ? Math.round(nz(gross) * 0.033) : nz(r.tax),
+        tax: r.tax === undefined || r.tax === null ? calcTax33(gross) : nz(r.tax),
         taxManual: !!r.taxManual,
         base: base, days: days
       };
@@ -969,6 +979,10 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
   var LEGACY_PAY_SIG = '박봉균|3000000|3000000|,임준호|3800000|3800000|,남동현|3000000|3000000|,' +
     '서정수|1633333|3500000|14,김승우|2333333|3500000|20,김주영|1166667|5000000|7,' +
     '양재준|253333|3800000|2,한수정|233333|3500000|2';
+  /* 직전 배포본에서 9명 명단이 저장된 상태(이름·세전·기준 월급·근무일수가 위 9명과 같음)의 서명 */
+  var LEGACY_PAY_SIG9 = '이동균|5000000|5000000|,이상민|2800000|2800000|,이규현|1000000|1000000|,' +
+    '박하현|3800000|3800000|,남동현|3000000|3000000|,서정수|1633333|3500000|14,' +
+    '김승우|2333333|3500000|20,한수정|233333|3500000|2,김주영|1166667|5000000|7';
   function payrollSig(rows) {
     /* 성함이 비어 있고 세전이 0인 행(‘+ 인건비 행 추가’만 눌러 생긴 빈 행)은 비교에서 뺀다 */
     return (rows || []).filter(function (r) {
@@ -979,11 +993,26 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
         r.days === null || r.days === undefined ? '' : nz(r.days)].join('|');
     }).join(',');
   }
+  /* 직전 배포본의 원천세는 세전 × 3.3% 원 단위 반올림 값이었다.
+     9명 모두 자동 계산(taxManual 없음)인데 원천세가 그 옛 반올림 값이면 10원 미만 절사 값으로 바꾼다. */
+  function legacyTaxRows(rows) {
+    var changed = 0, bad = false;
+    (rows || []).forEach(function (r) {
+      if (r.taxManual) { bad = true; return; }
+      if (nz(r.tax) === calcTax33(r.gross)) return;
+      if (nz(r.tax) === Math.round(nz(r.gross) * 0.033)) changed++;
+      else bad = true;
+    });
+    return !bad && changed > 0;
+  }
   function migrateLegacyPayroll(st) {
     var m = st && st.months ? st.months['2026-11'] : null;
-    if (!m || payrollSig(m.payroll) !== LEGACY_PAY_SIG) return false;
-    m.payroll = novPayroll9();
-    return true;
+    if (!m) return false;
+    var sig = payrollSig(m.payroll);
+    if (sig === LEGACY_PAY_SIG) { m.payroll = novPayroll9(); return true; }
+    /* 직전 9명 명단이 그대로 저장돼 있으면(직접 수정한 행이 없고 원천세가 옛 반올림 값일 때만) 새 절사 값으로 갱신 */
+    if (sig === LEGACY_PAY_SIG9 && legacyTaxRows(m.payroll)) { m.payroll = novPayroll9(); return true; }
+    return false;
   }
 
   var saveTimer = null;
@@ -1196,10 +1225,10 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
   function payCalcText(r) {
     var base = nz(r.base), days = nz(r.days);
     if (base > 0 && days > 0 && days < 30) {
-      var g = prorateGross(r), t = Math.round(g * 0.033);
+      var g = prorateGross(r), t = calcTax33(g);
       return '일할 적용 — 세전 ' + fmt(g) + '원 · 원천세 ' + fmt(t) + '원 · 실지급 ' + fmt(g - t) + '원';
     }
-    if (base > 0 && days >= 30) return '만근 — 세전 ' + fmt(base) + '원 · 원천세 ' + fmt(Math.round(base * 0.033)) + '원';
+    if (base > 0 && days >= 30) return '만근 — 세전 ' + fmt(base) + '원 · 원천세 ' + fmt(calcTax33(base)) + '원';
     if (base > 0) return '근무일수를 비우면 만근으로 계산합니다 (세전 ' + fmt(base) + '원)';
     return '기준 월급을 입력하면 일할이 자동 계산됩니다.';
   }
@@ -1228,7 +1257,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
 
   function payrollRowsHTML(m) {
     return m.payroll.map(function (r) {
-      var rateWarn = Math.abs(nz(r.tax) - Math.round(nz(r.gross) * 0.033)) > 1;
+      var rateWarn = Math.abs(nz(r.tax) - calcTax33(r.gross)) > 1;
       var part = isPartTime(r);
       return '<tr data-row="payroll" data-id="' + r.id + '"' + (part ? ' class="is-part"' : '') + '>' +
         '<td class="pay-cell">' +
@@ -1236,7 +1265,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
           payChipHTML(r) +
         '</td>' +
         '<td class="num"><input class="cell-input right" data-scope="row" data-tbl="payroll" data-field="gross" data-id="' + r.id + '" inputmode="numeric" value="' + (r.gross === null ? '' : fmt(r.gross)) + '" placeholder="0" aria-label="세전 급여"></td>' +
-        '<td class="num"><input class="cell-input right' + (r.taxManual ? ' is-manual' : '') + '" data-scope="row" data-tbl="payroll" data-field="tax" data-id="' + r.id + '" inputmode="numeric" value="' + fmt(r.tax) + '" placeholder="0" aria-label="원천세 3.3%" title="' + (rateWarn ? '3.3% 자동값과 다릅니다' : '세전 급여 × 3.3%') + '">' +
+        '<td class="num"><input class="cell-input right' + (r.taxManual ? ' is-manual' : '') + '" data-scope="row" data-tbl="payroll" data-field="tax" data-id="' + r.id + '" inputmode="numeric" value="' + fmt(r.tax) + '" placeholder="0" aria-label="원천세 3.3%" title="' + (rateWarn ? '3.3% 자동값과 다릅니다' : '소득세 3% + 지방소득세 10%, 각 10원 미만 절사') + '">' +
         '</td>' +
         '<td class="num"><span data-out-net="' + r.id + '">' + fmt(nz(r.gross) - nz(r.tax)) + '</span></td>' +
         '<td class="act"><button class="row-del" data-act="del-row" data-tbl="payroll" data-id="' + r.id + '" title="이 행 삭제" aria-label="행 삭제">×</button></td>' +
@@ -1375,7 +1404,8 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
                 '<tfoot><tr class="total-strong"><td>인건비 합계</td><td class="num">' + moneyCell('payrollGross') + '</td><td class="num">' + moneyCell('payrollTax') + '</td><td class="num">' + moneyCell('payrollNet') + '</td><td></td></tr></tfoot>' +
               '</table>' +
               '<button class="add-row" data-act="add-row" data-tbl="payroll">＋ 인건비 행 추가</button>' +
-              '<div class="pay-rule">일할 = 월 급여 × 근무일수 ÷ 30 (원 단위 반올림)' +
+              '<div class="pay-rule">일할 = 월 급여 × 근무일수 ÷ 30 (원 단위 반올림)<br>' +
+                '원천세 = 소득세 3% + 지방소득세 10%, 각 10원 미만 절사' +
                 '<span class="no-print"> · <b>만근 / 중도</b> 칩을 눌러 수정</span></div>' +
             '</section>' +
 
@@ -1761,7 +1791,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
       if (tbl === 'payroll') {
         if (field === 'tax') row.taxManual = true;
         if (field === 'gross' && !row.taxManual) {
-          row.tax = Math.round(nz(row.gross) * 0.033);
+          row.tax = calcTax33(row.gross);
           var taxEl = view.querySelector('input[data-tbl="payroll"][data-field="tax"][data-id="' + id + '"]');
           if (taxEl) taxEl.value = fmt(row.tax);
         }
@@ -1827,7 +1857,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
   function applyProrate(row) {
     if (nz(row.base) > 0) {
       row.gross = nz(row.days) > 0 ? prorateGross(row) : nz(row.base);
-      row.tax = Math.round(nz(row.gross) * 0.033);
+      row.tax = calcTax33(row.gross);
       row.taxManual = false;
     }
     invalidate();
@@ -1884,7 +1914,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
     var row = hit.row;
     row.days = null;
     if (nz(row.base) > 0) row.gross = nz(row.base);
-    row.tax = Math.round(nz(row.gross) * 0.033);
+    row.tax = calcTax33(row.gross);
     row.taxManual = false;
     var daysEl = view.querySelector('input[data-scope="prorate"][data-field="days"][data-id="' + id + '"]');
     if (daysEl) daysEl.value = '';
@@ -2065,7 +2095,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
       nm.payroll = src.payroll.map(function (r) {
         /* 명단과 기준 월급은 이어받되, 새 달은 만근에서 시작한다 */
         var base = r.base === undefined || r.base === null ? (r.gross === undefined ? null : r.gross) : r.base;
-        return { id: uid(), name: r.name, gross: base, tax: Math.round(nz(base) * 0.033), taxManual: false, base: base, days: null };
+        return { id: uid(), name: r.name, gross: base, tax: calcTax33(base), taxManual: false, base: base, days: null };
       });
       nm.shares = [src.shares[0], src.shares[1]];
       nm.rounding = src.rounding;
