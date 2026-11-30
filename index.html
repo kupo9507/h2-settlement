@@ -269,6 +269,7 @@ tfoot td{
 tfoot tr.sub td{background:#f4f6f9;font-weight:600;color:var(--slate-700)}
 tfoot tr.total-strong td{background:#dbe8f6}
 tfoot td.num{font-variant-numeric:tabular-nums}
+.t-pay tfoot td{font-size:12px;white-space:nowrap;padding-left:6px;padding-right:6px}
 .unit{font-size:.85em;color:var(--slate-500);font-weight:500;margin-left:1px}
 .cell-note{font-size:11.5px;color:var(--slate-500)}
 .row-del{
@@ -286,15 +287,21 @@ td.act{text-align:center;padding:2px}
 .add-row:hover{background:#f1f6fb}
 
 /* column widths (table-layout: fixed) */
-.t-sales th:nth-child(1),.t-exp th:nth-child(1){width:42%}
-.t-sales th:nth-child(2),.t-exp th:nth-child(2){width:28%}
-.t-sales th:nth-child(3),.t-exp th:nth-child(3){width:22%}
-.t-sales th:nth-child(4),.t-exp th:nth-child(4){width:8%}
-.t-pay th:nth-child(1){width:32%}
-.t-pay th:nth-child(2){width:22%}
-.t-pay th:nth-child(3){width:20%}
-.t-pay th:nth-child(4){width:20%}
-.t-pay th:nth-child(5){width:6%}
+.t-sales th:nth-child(1){width:42%}
+.t-sales th:nth-child(2){width:28%}
+.t-sales th:nth-child(3){width:22%}
+.t-sales th:nth-child(4){width:8%}
+.t-exp th:nth-child(1){width:7%}
+.t-exp th:nth-child(2){width:35%}
+.t-exp th:nth-child(3){width:28%}
+.t-exp th:nth-child(4){width:22%}
+.t-exp th:nth-child(5){width:8%}
+.t-pay th:nth-child(1){width:6%}
+.t-pay th:nth-child(2){width:29%}
+.t-pay th:nth-child(3){width:21%}
+.t-pay th:nth-child(4){width:19%}
+.t-pay th:nth-child(5){width:20%}
+.t-pay th:nth-child(6){width:5%}
 .t-settle th:nth-child(1),.settle-table th:nth-child(1){width:36%}
 .t-settle th:nth-child(2),.settle-table th:nth-child(2){width:32%}
 .t-settle th:nth-child(3),.settle-table th:nth-child(3){width:32%}
@@ -410,7 +417,6 @@ td.act{text-align:center;padding:2px}
   .prorate-chip .pc-base{display:none}
 }
 tr.is-part td{background:#fffdfa}
-tr.is-part td:first-child{box-shadow:inset 2px 0 0 #dd7f3c}
 tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
 .pay-rule{
   padding:6px 10px 7px;border-top:1px dashed var(--slate-200);background:#fcfdfe;
@@ -441,6 +447,40 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
 .pe-btn:hover{background:var(--slate-100)}
 .pe-btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
 .pe-btn.primary:hover{background:#c9712f}
+
+/* ---------- 행 순서 변경 (② 운영비 · ③ 인건비) ---------- */
+.sr-only{
+  position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+th.ord{text-align:center;padding-left:2px;padding-right:2px}
+.ord-h{font-size:9.5px;font-weight:700;color:#5c6c80;letter-spacing:-.02em}
+td.ord{text-align:center;padding:2px 2px;line-height:1}
+.mv{
+  display:inline-flex;align-items:center;gap:3px;
+  cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+.mv:active{cursor:grabbing}
+.mv .grip{font-size:10px;line-height:1;color:#ccd5e0;letter-spacing:-.08em}
+.mv:hover .grip{color:#93a2b3}
+.mv-col{
+  display:flex;flex-direction:column;background:#fff;
+  border:1px solid #e2e8f0;border-radius:5px;overflow:hidden;
+}
+.mv-btn{
+  width:19px;height:13px;padding:0;display:grid;place-items:center;
+  border:0;border-radius:0;background:none;
+  color:#8d9baa;font-size:9.5px;line-height:1;font-weight:700;
+  transition:background .12s,color .12s,opacity .12s;
+}
+.mv-btn+.mv-btn{border-top:1px solid #e8eef5}
+.mv-btn:hover:not(:disabled){background:#eaf2fa;color:var(--blue)}
+.mv-btn:focus-visible{outline:2px solid #8fbdd6;outline-offset:-2px}
+.mv-btn:disabled{opacity:.32;cursor:default}
+tr.is-dragging td{opacity:.45}
+tr.is-dragging td.ord{opacity:1}
+tr.drop-before td{box-shadow:inset 0 2px 0 var(--blue)}
+tr.drop-after td{box-shadow:inset 0 -2px 0 var(--blue)}
 
 /* ---------- 공유 메모 ---------- */
 .memo-card{margin-top:14px}
@@ -566,14 +606,20 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
   th,td{padding:5px 5px}
   thead th{font-size:10.5px}
   tbody td{font-size:12px}
-  .t-pay th:nth-child(1){width:24%}
-  .t-pay th:nth-child(2){width:26%}
-  .t-pay th:nth-child(3){width:21%}
-  .t-pay th:nth-child(4){width:23%}
-  .t-pay th:nth-child(5){width:6%}
+  .t-pay th:nth-child(1){width:8%}
+  .t-pay th:nth-child(2){width:19%}
+  .t-pay th:nth-child(3){width:25%}
+  .t-pay th:nth-child(4){width:21%}
+  .t-pay th:nth-child(5){width:21%}
+  .t-pay th:nth-child(6){width:6%}
+  .t-pay td.ord{padding:2px 1px 2px 3px}
   .t-pay td{padding:5px 3px}
   .t-pay td.act{padding:0}
   .t-pay .row-del{width:19px}
+  .mv .grip{display:none}
+  .mv{gap:0}
+  .mv-col{border-radius:5px}
+  .mv-btn{width:24px;height:16px;font-size:10.5px}
   .t-pay tfoot td{font-size:11.5px;white-space:nowrap}
   .t-pay tfoot .unit{font-size:10px}
   .prorate-chip{font-size:9.5px;padding:0 3px;margin-left:2px;letter-spacing:-.04em}
@@ -587,10 +633,23 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
   .memo-card textarea{font-size:16px;line-height:1.5}
   .memo-card{margin-top:10px}
   .cell-input{padding-left:2px;padding-right:2px}
-  .t-sales th:nth-child(1),.t-exp th:nth-child(1){width:33%}
-  .t-sales th:nth-child(2),.t-exp th:nth-child(2){width:31%}
-  .t-sales th:nth-child(3),.t-exp th:nth-child(3){width:29%}
+  .t-sales th:nth-child(1){width:33%}
+  .t-sales th:nth-child(2){width:31%}
+  .t-sales th:nth-child(3){width:29%}
+  .t-exp th:nth-child(1){width:8%}
+  .t-exp th:nth-child(2){width:33%}
+  .t-exp th:nth-child(3){width:30%}
+  .t-exp th:nth-child(4){width:24%}
+  .t-exp th:nth-child(5){width:5%}
+  .t-exp td.ord{padding:2px 1px 2px 3px}
   .report-title{padding:2px 0 10px}
+}
+
+/* 터치 환경(태블릿 포함)에서는 손잡이 대신 한 번에 누를 수 있는 ↑/↓ 버튼을 키워 보여 준다 */
+@media (hover:none){
+  .mv .grip{display:none}
+  .mv-col{border-radius:5px}
+  .mv-btn{width:24px;height:17px;font-size:10.5px}
 }
 
 /* ---------- print ---------- */
@@ -599,6 +658,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
   html,body{background:#fff!important}
   body{font-size:8.6pt;color:#000}
   .appbar,.tabs,.foot,.no-print,.row-del,.add-row,.seg,.toast,.overlay{display:none!important}
+  th.ord,td.ord,.mv{display:none!important}
   main{max-width:none;margin:0;padding:0}
   .report-wrap{border:0;border-radius:0;padding:0;box-shadow:none}
   .print-only{display:block}
@@ -649,7 +709,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
   /* 중도 입사자 칩 — 인쇄에서는 장식 없이 글자만, 성함과 같은 줄에 */
   .t-pay td,.t-pay th{padding-top:1.2pt!important;padding-bottom:1.2pt!important}
   .t-pay tfoot td{font-size:7.6pt!important;white-space:nowrap;padding-left:3pt!important;padding-right:3pt!important}
-  .t-pay tfoot td:first-child{padding-left:5pt!important}
+  .t-pay tfoot td.ord+td{padding-left:5pt!important}
   .t-pay td.pay-cell{white-space:nowrap;padding-top:1.2pt!important;padding-bottom:1.2pt!important}
   .t-pay td.pay-cell input.cell-input{width:calc(100% - 40pt)}
   .prorate-chip{
@@ -661,7 +721,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
   .prorate-chip .pc-base{display:none!important}
   .prorate-chip .pc-pen{display:none!important}
   tr.is-part td{background:none!important}
-  tr.is-part td:first-child,tr.is-part td.pay-cell{box-shadow:inset 1.6pt 0 0 #dd7f3c!important}
+  tr.is-part td.pay-cell{box-shadow:inset 1.6pt 0 0 #dd7f3c!important}
   .pay-rule{padding:2.6pt 5pt;font-size:6.4pt;text-align:right;background:#fcfdfe}
   .pay-edit-row{display:none!important}
   /* 공유 메모 — 입력값을 텍스트 블록으로 (인쇄에서는 카드 장식 없이) */
@@ -744,6 +804,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
 
 <div id="overlay" class="overlay" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script>
@@ -1169,6 +1230,25 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
     return '<span data-out="' + key + '"></span><span class="unit">원</span>';
   }
 
+  /* ------------------------------------------- 행 순서 변경 (② · ③) */
+  /* 행 맨 앞의 좁은 칸 — 끌어서 옮기는 손잡이와 ↑ / ↓ 버튼.
+     인쇄에서는 이 칸과 버튼이 모두 숨는다(.ord). */
+  function ordCellHTML(tbl, r, idx, total) {
+    var nm = String(r.name || '').trim() || '이름 없는 행';
+    return '<td class="ord">' +
+      '<div class="mv" draggable="true" data-drag-handle="1" data-tbl="' + tbl + '" data-id="' + r.id + '" title="끌어서 순서 변경">' +
+        '<span class="grip" aria-hidden="true">⠿</span>' +
+        '<span class="mv-col">' +
+          '<button type="button" class="mv-btn" data-act="move-row" data-tbl="' + tbl + '" data-id="' + r.id + '" data-dir="-1"' +
+            (idx <= 0 ? ' disabled aria-disabled="true"' : '') +
+            ' title="위로 이동" aria-label="' + esc(nm) + ' 위로 이동">↑</button>' +
+          '<button type="button" class="mv-btn" data-act="move-row" data-tbl="' + tbl + '" data-id="' + r.id + '" data-dir="1"' +
+            (idx >= total - 1 ? ' disabled aria-disabled="true"' : '') +
+            ' title="아래로 이동" aria-label="' + esc(nm) + ' 아래로 이동">↓</button>' +
+        '</span>' +
+      '</div></td>';
+  }
+
   function salesRowsHTML(m) {
     return m.sales.map(function (r) {
       return '<tr data-row="sales" data-id="' + r.id + '">' +
@@ -1181,8 +1261,9 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
   }
 
   function expenseRowsHTML(m) {
-    return m.expenses.map(function (r) {
+    return m.expenses.map(function (r, i) {
       return '<tr data-row="expenses" data-id="' + r.id + '">' +
+        ordCellHTML('expenses', r, i, m.expenses.length) +
         '<td><input class="cell-input" data-scope="row" data-tbl="expenses" data-field="name" data-id="' + r.id + '" value="' + esc(r.name) + '" placeholder="지출 구분" aria-label="지출 구분"></td>' +
         '<td class="num"><input class="cell-input right" data-scope="row" data-tbl="expenses" data-field="amount" data-id="' + r.id + '" inputmode="numeric" value="' + (r.amount === null ? '' : fmt(r.amount)) + '" placeholder="0" aria-label="금액"></td>' +
         '<td><input class="cell-input" data-scope="row" data-tbl="expenses" data-field="memo" data-id="' + r.id + '" value="' + esc(r.memo) + '" placeholder="비고" aria-label="비고"></td>' +
@@ -1236,7 +1317,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
   function payEditorHTML(r) {
     var baseVal = r.base === null || r.base === undefined ? '' : fmt(r.base);
     var daysVal = r.days === null || r.days === undefined ? '' : String(nz(r.days));
-    return '<tr class="pay-edit-row" data-editor-for="' + r.id + '"><td colspan="5">' +
+    return '<tr class="pay-edit-row" data-editor-for="' + r.id + '"><td colspan="6">' +
       '<div class="pay-edit">' +
         '<div class="pe-head"><b>' + esc(r.name || '이름 없음') + '</b> 님 급여 기준</div>' +
         '<div class="pe-grid">' +
@@ -1256,10 +1337,11 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
   }
 
   function payrollRowsHTML(m) {
-    return m.payroll.map(function (r) {
+    return m.payroll.map(function (r, i) {
       var rateWarn = Math.abs(nz(r.tax) - calcTax33(r.gross)) > 1;
       var part = isPartTime(r);
       return '<tr data-row="payroll" data-id="' + r.id + '"' + (part ? ' class="is-part"' : '') + '>' +
+        ordCellHTML('payroll', r, i, m.payroll.length) +
         '<td class="pay-cell">' +
           '<input class="cell-input" data-scope="row" data-tbl="payroll" data-field="name" data-id="' + r.id + '" value="' + esc(r.name) + '" placeholder="성함" aria-label="성함">' +
           payChipHTML(r) +
@@ -1370,9 +1452,9 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
               '<div class="card-head"><span class="idx">2</span><h2>운영비 / 지출 내역</h2>' +
                 '<span class="head-right">' + c.expRows + '건</span></div>' +
               '<table class="t-exp">' +
-                '<thead><tr><th>구분</th><th class="num">금액 (원)</th><th>비고</th><th></th></tr></thead>' +
+                '<thead><tr><th class="ord"><span class="ord-h">순서</span></th><th>구분</th><th class="num">금액 (원)</th><th>비고</th><th></th></tr></thead>' +
                 '<tbody>' + expenseRowsHTML(m) + '</tbody>' +
-                '<tfoot><tr class="total-strong"><td>운영비 합계</td><td class="num">' + moneyCell('expenseTotal') + '</td><td></td><td></td></tr></tfoot>' +
+                '<tfoot><tr class="total-strong"><td class="ord"></td><td>운영비 합계</td><td class="num">' + moneyCell('expenseTotal') + '</td><td></td><td></td></tr></tfoot>' +
               '</table>' +
               '<button class="add-row" data-act="add-row" data-tbl="expenses">＋ 지출 행 추가</button>' +
             '</section>' +
@@ -1399,9 +1481,9 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
               '<div class="card-head"><span class="idx">3</span><h2>인건비 <span style="font-weight:400;font-size:11px;color:#b8c7d9">(세전 급여 기준)</span></h2>' +
                 '<span class="head-right">' + c.payRows + '명' + (c.partRows ? ' · 중도 ' + c.partRows + '명' : '') + '</span></div>' +
               '<table class="t-pay">' +
-                '<thead><tr><th>성함</th><th class="num">세전 급여</th><th class="num">원천세 3.3%</th><th class="num">실지급액</th><th></th></tr></thead>' +
+                '<thead><tr><th class="ord"><span class="ord-h">순서</span></th><th>성함</th><th class="num">세전 급여</th><th class="num">원천세 3.3%</th><th class="num">실지급액</th><th></th></tr></thead>' +
                 '<tbody>' + payrollRowsHTML(m) + '</tbody>' +
-                '<tfoot><tr class="total-strong"><td>인건비 합계</td><td class="num">' + moneyCell('payrollGross') + '</td><td class="num">' + moneyCell('payrollTax') + '</td><td class="num">' + moneyCell('payrollNet') + '</td><td></td></tr></tfoot>' +
+                '<tfoot><tr class="total-strong"><td class="ord"></td><td>인건비 합계</td><td class="num">' + moneyCell('payrollGross') + '</td><td class="num">' + moneyCell('payrollTax') + '</td><td class="num">' + moneyCell('payrollNet') + '</td><td></td></tr></tfoot>' +
               '</table>' +
               '<button class="add-row" data-act="add-row" data-tbl="payroll">＋ 인건비 행 추가</button>' +
               '<div class="pay-rule">일할 = 월 급여 × 근무일수 ÷ 30 (원 단위 반올림)<br>' +
@@ -1477,6 +1559,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
                 '<li>개인 부담금은 차감, 기타 정산은 가산이며 실제 부담 주체 및 지급액 확인이 필요합니다.</li>' +
                 '<li>부가세율은 공급가 기준이며, 부가세는 원 단위 반올림으로 계산합니다.</li>' +
                 '<li>중도 입사자는 성함 아래 칩에서 기준 월급·근무일수를 고치면 세전 급여가 일할로 다시 계산됩니다.</li>' +
+                '<li class="no-print">② 운영비 · ③ 인건비는 행을 끌거나 <b>↑</b>/<b>↓</b> 버튼으로 순서를 바꿀 수 있고, 그 순서 그대로 저장·인쇄됩니다.</li>' +
               '</ul>' +
             '</div>' +
             '</div>' +
@@ -1957,6 +2040,116 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
     });
   }
 
+  /* ------------------------------------------------ 행 순서 이동 · 드래그 */
+  var liveEl = document.getElementById('live');
+  function announce(msg) {
+    if (!liveEl) return;
+    liveEl.textContent = '';
+    setTimeout(function () { liveEl.textContent = msg; }, 20);
+  }
+
+  /* 다시 그린 뒤에도 같은 방향 버튼에 초점을 돌려 두어 연속으로 누를 수 있게 한다 */
+  function focusMvBtn(tbl, id, dir) {
+    var sel = 'button.mv-btn[data-tbl="' + tbl + '"][data-id="' + id + '"]';
+    var b = view.querySelector(sel + '[data-dir="' + dir + '"]:not([disabled])') ||
+            view.querySelector(sel + ':not([disabled])');
+    if (!b) return;
+    try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); }
+    if (b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+
+  /* to = 옮길 위치(0-based). 범위를 넘으면 가장 위/아래로 붙는다. */
+  function moveRowTo(tbl, id, to) {
+    var hit = findRow(tbl, id);
+    if (!hit) return false;
+    to = Math.max(0, Math.min(hit.arr.length - 1, to));
+    if (to === hit.index) return false;
+    var row = hit.arr.splice(hit.index, 1)[0];
+    hit.arr.splice(to, 0, row);
+    invalidate();
+    renderAll();
+    scheduleSave();
+    announce(String(row.name || '').trim() + ' ' + (to + 1) + '번째로 옮겼습니다.');
+    return true;
+  }
+
+  function moveRowBy(tbl, id, dir) {
+    var hit = findRow(tbl, id);
+    if (!hit) return;
+    moveRowTo(tbl, id, hit.index + dir);
+    focusMvBtn(tbl, id, dir);
+  }
+
+  /* PC 마우스 드래그 앤 드롭 — 행 알쪽 손잡이(.mv)를 끌어 같은 표의 다른 행 위에 놓는다 */
+  var dragRow = null;
+  function clearDropMarks() {
+    $$('tr.drop-before, tr.drop-after', view).forEach(function (tr) {
+      tr.classList.remove('drop-before', 'drop-after');
+    });
+  }
+  function dragTargetRow(e) {
+    var t = e.target;
+    var tr = t && t.closest ? t.closest('tr[data-row]') : null;
+    if (!tr || !dragRow || tr.dataset.row !== dragRow.tbl) return null;
+    return tr;
+  }
+
+  view.addEventListener('dragstart', function (e) {
+    var h = e.target && e.target.closest ? e.target.closest('[data-drag-handle]') : null;
+    if (!h) return;
+    var tr = h.closest('tr[data-row]');
+    if (!tr) return;
+    dragRow = { tbl: h.dataset.tbl, id: h.dataset.id, tr: tr };
+    tr.classList.add('is-dragging');
+    if (e.dataTransfer) {
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', h.dataset.id); } catch (err) { /* ignore */ }
+      try { e.dataTransfer.setDragImage(tr, 32, Math.min(18, tr.offsetHeight / 2)); } catch (err) { /* ignore */ }
+    }
+  });
+
+  view.addEventListener('dragover', function (e) {
+    if (!dragRow) return;
+    var tr = dragTargetRow(e);
+    clearDropMarks();
+    if (!tr) return;
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+    if (tr === dragRow.tr) return;
+    var rect = tr.getBoundingClientRect();
+    tr.classList.add((e.clientY - rect.top) > rect.height / 2 ? 'drop-after' : 'drop-before');
+  });
+
+  view.addEventListener('dragleave', function (e) {
+    var tr = e.target && e.target.closest ? e.target.closest('tr[data-row]') : null;
+    if (tr && !(e.relatedTarget && tr.contains(e.relatedTarget))) tr.classList.remove('drop-before', 'drop-after');
+  });
+
+  view.addEventListener('drop', function (e) {
+    if (!dragRow) return;
+    var tr = dragTargetRow(e);
+    if (!tr) return;
+    e.preventDefault();
+    var moving = dragRow;
+    var after = tr.classList.contains('drop-after');
+    clearDropMarks();
+    dragRow = null;
+    if (moving.tr) moving.tr.classList.remove('is-dragging');
+    if (tr === moving.tr) return;
+    var target = findRow(moving.tbl, tr.dataset.id);
+    var src = findRow(moving.tbl, moving.id);
+    if (!target || !src) return;
+    var to = target.index + (after ? 1 : 0);
+    if (src.index < to) to -= 1;
+    moveRowTo(moving.tbl, moving.id, to);
+  });
+
+  view.addEventListener('dragend', function () {
+    clearDropMarks();
+    if (dragRow && dragRow.tr) dragRow.tr.classList.remove('is-dragging');
+    dragRow = null;
+  });
+
   function gotoMonth(key) {
     if (!state.months[key]) return;
     state.activeMonth = key;
@@ -2231,6 +2424,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
     var act = btn.dataset.act;
     if (act === 'add-row') addRow(btn.dataset.tbl);
     else if (act === 'del-row') deleteRow(btn.dataset.tbl, btn.dataset.id);
+    else if (act === 'move-row') moveRowBy(btn.dataset.tbl, btn.dataset.id, Number(btn.dataset.dir));
     else if (act === 'pay-edit') togglePayEditor(btn.dataset.id);
     else if (act === 'prorate-full') setPayFullTime(btn.dataset.id);
     else if (act === 'prorate-close') closePayEditor();
@@ -2320,6 +2514,7 @@ tr.is-part td.pay-cell{box-shadow:inset 2px 0 0 #dd7f3c}
     createMonth: createMonth,
     addRow: addRow,
     gotoMonth: gotoMonth,
+    moveRow: moveRowTo,
     switchView: switchView,
     saveNow: saveNow,
     seed: function () { state = seedState(); renderAll(); }
